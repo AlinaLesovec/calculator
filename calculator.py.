@@ -1,0 +1,67 @@
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    if b != 0:
+        return a / b
+    else:
+        return "Ошибка: деление на ноль!"
+
+def power(a, b):
+    return a ** b
+
+def save_history(expression, result):
+    with open("history.txt", "a", encoding="utf-8") as file:
+        file.write(f"{expression} = {result}\n")
+
+print("Добро пожаловать в калькулятор!")
+print("Доступные операции: +, -, *, /, **")
+print("Введите 'history' чтобы посмотреть историю вычислений.")
+print("Введите 'exit' чтобы выйти.")
+
+while True:
+    operation = input("\nВведите операцию (+, -, *, /, **, history, exit): ")
+
+    if operation == "exit":
+        print("Выход из программы. Пока!")
+        break
+
+    if operation == "history":
+        try:
+            with open("history.txt", "r", encoding="utf-8") as file:
+                print("\nИстория вычислений:")
+                print(file.read())
+        except FileNotFoundError:
+            print("История пока пуста.")
+        continue
+
+    try:
+        num1 = float(input("Введите первое число: "))
+        num2 = float(input("Введите второе число: "))
+    except ValueError:
+        print("Ошибка: введите числа!")
+        continue
+
+    if operation == "+":
+        result = add(num1, num2)
+    elif operation == "-":
+        result = subtract(num1, num2)
+    elif operation == "*":
+        result = multiply(num1, num2)
+    elif operation == "/":
+        result = divide(num1, num2)
+    elif operation == "**":
+        result = power(num1, num2)
+    else:
+        print("Неизвестная операция!")
+        continue
+
+    expression = f"{num1} {operation} {num2}"
+    print("Результат:", result)
+    save_history(expression, result)
